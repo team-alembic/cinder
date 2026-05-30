@@ -233,10 +233,6 @@ defmodule Cinder.Themes.Flowbite do
   set :sort_button_inactive_class,
       "bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
 
-  set :sort_icon_class, "ml-1"
-  set :sort_asc_icon, "↑"
-  set :sort_desc_icon, "↓"
-
   # Grid
   set :grid_container_class, "grid gap-4 p-4"
 

@@ -10,6 +10,7 @@ defmodule Cinder.Renderers.Table do
   use Cinder.Messages
 
   import Cinder.Renderers.Helpers
+  import Cinder.Renderers.SortArrow
 
   alias Cinder.Renderers.BulkActions
   alias Cinder.Renderers.Pagination
@@ -153,40 +154,6 @@ defmodule Cinder.Renderers.Table do
         id={@id}
       />
     </div>
-    """
-  end
-
-  # ============================================================================
-  # HELPER COMPONENTS
-  # ============================================================================
-
-  defp sort_arrow(assigns) do
-    ~H"""
-    <span class={Map.get(@theme, :sort_arrow_wrapper_class, "inline-block ml-1")}>
-      <%= case @sort_direction do %>
-        <% direction when direction in [:asc, :asc_nils_first, :asc_nils_last] -> %>
-          <.icon
-            name={Map.get(@theme, :sort_asc_icon_name, "hero-chevron-up")}
-            class={[Map.get(@theme, :sort_asc_icon_class, "w-3 h-3 inline"), (@loading && "animate-pulse" || "")]}
-          />
-        <% direction when direction in [:desc, :desc_nils_first, :desc_nils_last] -> %>
-          <.icon
-            name={Map.get(@theme, :sort_desc_icon_name, "hero-chevron-down")}
-            class={[Map.get(@theme, :sort_desc_icon_class, "w-3 h-3 inline"), (@loading && "animate-pulse" || "")]}
-          />
-        <% _ -> %>
-          <.icon
-            name={Map.get(@theme, :sort_none_icon_name, "hero-chevron-up-down")}
-            class={Map.get(@theme, :sort_none_icon_class, "w-3 h-3 inline opacity-30")}
-          />
-      <% end %>
-    </span>
-    """
-  end
-
-  defp icon(%{name: _, class: _} = assigns) do
-    ~H"""
-    <span class={[@name, @class]} />
     """
   end
 

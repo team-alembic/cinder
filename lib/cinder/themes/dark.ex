@@ -204,10 +204,6 @@ defmodule Cinder.Themes.Dark do
   set :sort_button_inactive_class,
       "bg-gray-800 border-gray-600 text-gray-300 hover:bg-gray-700 hover:border-gray-500"
 
-  set :sort_icon_class, "ml-1"
-  set :sort_asc_icon, "↑"
-  set :sort_desc_icon, "↓"
-
   # Grid
   set :grid_container_class, "grid gap-4 p-6 pt-0 mt-6"
 

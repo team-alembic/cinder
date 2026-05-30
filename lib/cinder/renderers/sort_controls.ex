@@ -7,6 +7,8 @@ defmodule Cinder.Renderers.SortControls do
 
   use Phoenix.Component
 
+  import Cinder.Renderers.SortArrow
+
   @doc """
   Renders sort controls as a button group.
 
@@ -35,8 +37,12 @@ defmodule Cinder.Renderers.SortControls do
             phx-target={@myself}
           >
             {column.label}
-            <span :if={get_sort_direction(@sort_by, column.field)} class={get_icon_class(@theme)}>
-              {get_sort_icon(get_sort_direction(@sort_by, column.field), @theme)}
+            <span
+              :if={get_sort_direction(@sort_by, column.field)}
+              class={get_indicator_class(@theme)}
+              data-key="sort_indicator_class"
+            >
+              <.sort_arrow sort_direction={get_sort_direction(@sort_by, column.field)} theme={@theme} />
             </span>
           </button>
         </div>
@@ -101,11 +107,7 @@ defmodule Cinder.Renderers.SortControls do
     end
   end
 
-  defp get_icon_class(theme) do
-    Map.get(theme, :sort_icon_class, "ml-1")
+  defp get_indicator_class(theme) do
+    Map.get(theme, :sort_indicator_class, "ml-1 inline-flex items-center align-baseline")
   end
-
-  defp get_sort_icon(:asc, theme), do: Map.get(theme, :sort_asc_icon, "↑")
-  defp get_sort_icon(:desc, theme), do: Map.get(theme, :sort_desc_icon, "↓")
-  defp get_sort_icon(_, _), do: ""
 end

@@ -194,10 +194,6 @@ defmodule Cinder.Themes.Modern do
   set :sort_button_inactive_class,
       "bg-white border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400"
 
-  set :sort_icon_class, "ml-1"
-  set :sort_asc_icon, "↑"
-  set :sort_desc_icon, "↓"
-
   # Grid
   set :grid_container_class, "grid px-6 pb-6 gap-4 bg-gradient-to-br from-gray-50 to-white"
   set :grid_item_class, "p-4 bg-white border border-gray-200 rounded-lg shadow-sm"
